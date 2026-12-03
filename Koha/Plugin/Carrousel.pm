@@ -60,7 +60,7 @@ our $metadata = {
     author          => 'Mehdi Hamidi, Maryse Simard, Brandon Jimenez, Alexis Ripetti, Salman Ali, Hinemoea Viault, Hammat Wele, Salah Eddine Ghedda, Matthias Le Gac, Alexandre Noël, Shi Yao Wang, William Lavoie, Noah Tremblay, Eric Bégin, Chris Mathevet, Bastien Chauvet',
     description     => 'Generates a carrousel from available data sources (lists, reports or collections).',
     date_authored   => '2016-05-27',
-    date_updated    => '2026-11-06',
+    date_updated    => '2026-12-03',
     minimum_version => '18.05',
     maximum_version => undef,
     version         => $VERSION,
@@ -931,12 +931,12 @@ sub retrieveUrlFromBourriquetJson {
     if (keys(%$stdnos)) {
         my @keys_stdnos = keys(%$stdnos);
         return unless $stdnos->{$keys_stdnos[0]};
-        return unless $stdnos->{$keys_stdnos[0]}->{thumbnail} ne "";
+        return unless $stdnos->{$keys_stdnos[0]}->{thumbnail};
         return $stdnos->{$keys_stdnos[0]}->{thumbnail};
     } elsif (keys(%$record_numbers)) {
         my @keys_record_numbers = keys(%$record_numbers);
         return unless $record_numbers->{$keys_record_numbers[0]};
-        return unless $record_numbers->{$keys_record_numbers[0]}->{thumbnail} ne "";
+        return unless $record_numbers->{$keys_record_numbers[0]}->{thumbnail};
         return $record_numbers->{$keys_record_numbers[0]}->{thumbnail};
     }
     else {
