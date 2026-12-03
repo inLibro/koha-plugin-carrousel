@@ -54,14 +54,14 @@ BEGIN {
     $module->import;
 }
 
-our $VERSION = "4.4.3";
+our $VERSION = "4.4.4";
 our $metadata = {
-    name            => 'Carrousel 4.4.3',
+    name            => "Carrousel $VERSION",
     author          => 'Mehdi Hamidi, Maryse Simard, Brandon Jimenez, Alexis Ripetti, Salman Ali, Hinemoea Viault, Hammat Wele, Salah Eddine Ghedda, Matthias Le Gac, Alexandre Noël, Shi Yao Wang, William Lavoie, Noah Tremblay, Eric Bégin, Chris Mathevet, Bastien Chauvet',
     description     => 'Generates a carrousel from available data sources (lists, reports or collections).',
     date_authored   => '2016-05-27',
-    date_updated    => '2026-12-03',
-    minimum_version => '18.05',
+    date_updated    => '2026-11-06',
+    minimum_version => '25.05',
     maximum_version => undef,
     version         => $VERSION,
 };
