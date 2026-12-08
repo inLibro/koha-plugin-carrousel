@@ -486,7 +486,7 @@ sub getCarrousels {
 
     foreach my $carrousel (@{$enabled_carrousels}) {
         my $documents = $self->getCarrouselContent($carrousel->{module}, $carrousel->{id});
-        if ($documents && (! $is_nightly_cron || ($is_nightly_cron && $carrousel->{generate_on_nightly_cron}))) {
+        if ($documents && (! $is_nightly_cron || ($is_nightly_cron && ($carrousel->{nightly_cron_tag} ne "")))) {
             $carrousel->{documents} = $documents;
             push @carrousels, $carrousel;
         }
