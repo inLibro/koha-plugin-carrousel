@@ -103,6 +103,20 @@ perl -I <KOHA_PLUGINS_DIR> -I <KOHA_HOME>/Koha/Plugins <KOHA_PLUGINS_DIR>/Koha/P
 
 Configurer un cron pour exécuter cette commande à une fréquence régulière (par exemple une fois par jour) permet de s'assurer de conserver une bonne synchronisation entre le contenu des sources et celui des carrousels. Cela peut éviter des oublis dans le cas de sources subissant des changements fréquents, par exemple une liste de nouveauté mise à jour au fil des acquisitions.
 
+### Hook plugins_nightly.pl
+
+Cette extension utilise le hook plugins_nightly.pl, exécuté par une tâche cron.
+
+Pour configurer le cron, ajoutez la ligne suivante à votre configuration:
+
+```
+10   1 1 * *  __KOHA_USER__  $KOHA_CRON_PATH/plugins_nightly.pl -m name="Carrousel"
+```
+
+(Vous pouvez modifier les paramètres temporels (les cinq premiers champs) afin de définir la fréquence et le moment d'exécution du cron selon vos besoins)
+
+Seuls les carrousels associés à une étiquette de cron seront générés lors de l'exécution de cette tâche.
+
 ## IndependentBranches
 Depuis la version 4.0.0, l'extension respecte la préférence système **IndependentBranches**. Ainsi, lorsque celle-ci est à **Oui**, les carrousels sont générés selon la bibliothèque à laquelle la source est associée.
 
