@@ -131,7 +131,7 @@
                                     <input type="text" name="suffix-[% carrousel.module | html %]-[% carrousel.id | html %]" value="[% carrousel.suffix | html %]" />
                                 </td>
                                 <td class="center">
-                                    <input type="checkbox" name="generate_on_nightly_cron-[% carrousel.module | html %]-[% carrousel.id | html %]" [% IF carrousel.generate_on_nightly_cron %]checked="checked"[% END %] title="Régénérera le carrousel lors de l'exécution du cron 'plugins_nightly.pl'."/>
+                                    <input type="text" name="nightly_cron_tag-[% carrousel.module | html %]-[% carrousel.id | html %]" value="[% carrousel.nightly_cron_tag | html %]" title="Régénérera le carrousel lors de l'exécution du cron 'plugins_nightly.pl' pour ce tag."/>
                                 </td>
                             </tr>
                         [% END %]
@@ -456,7 +456,7 @@ $("#doc3 form").submit(function (){
         [% END %]
             autorotate : carrousel.find("[name^='autorotate']").prop('checked') ? 1 : 0,
             external : carrousel.find("[name^='external']").prop('checked') ? 1 : 0,
-            generate_on_nightly_cron : carrousel.find("[name^='generate_on_nightly_cron']").prop('checked') ? 1 : 0
+            nightly_cron_tag : carrousel.find("[name^='nightly_cron_tag']").val(),
         };
         enablings.push(data);
     });
@@ -570,7 +570,7 @@ function addLine (module, id, name) {
       + "        <input type=\"text\" name=\"suffix-" + module + "-" + id + "\" value=\"\" />"
       + "    </td>"
       + "    <td class=\"center\">"
-      + "        <input type=\"checkbox\" name=\"generate_on_nightly_cron-" + module + "-" + id + "\" value=\"" + 0 + "\" title=\"Régénérera le carrousel lors de l'exécution du cron 'plugins_nightly.pl'.\"/>"
+      + "        <input type=\"text\" name=\"nightly_cron_tag-" + module + "-" + id + "\" value=\"\" title=\"Régénérera le carrousel lors de l'exécution du cron 'plugins_nightly.pl' pour ce tag.\"/>"
       + "    </td>"
       + "</tr>";
 
